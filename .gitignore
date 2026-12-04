@@ -1,0 +1,30 @@
+# Environment variables (NEVER commit your bot token!)
+.env
+.env.*
+!.env.example
+
+# Runtime SQLite database & atomic write temp files
+# (data/questions.json stays tracked so you can edit/share course questions on GitHub)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.tmp
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

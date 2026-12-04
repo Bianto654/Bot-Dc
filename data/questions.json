@@ -1,0 +1,364 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "matkul": "Struktur Data",
+      "answer": "STACK",
+      "clue": "Struktur data linear yang bekerja dengan prinsip LIFO (Last In, First Out).",
+      "explanation": "Elemen yang terakhir dimasukkan ke stack akan menjadi elemen pertama yang dikeluarkan melalui operasi pop.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 2,
+      "matkul": "Struktur Data",
+      "answer": "QUEUE",
+      "clue": "Struktur data linear dengan prinsip FIFO (First In, First Out) seperti antrean.",
+      "explanation": "Elemen baru masuk di belakang (rear/enqueue) dan keluar dari depan (front/dequeue).",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 3,
+      "matkul": "Struktur Data",
+      "answer": "ARRAY",
+      "clue": "Kumpulan elemen bertipe sama yang disimpan berurutan di memori dan diakses lewat indeks.",
+      "explanation": "Akses elemen pada array berjalan dalam waktu konstan O(1) menggunakan indeks.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 4,
+      "matkul": "Struktur Data",
+      "answer": "GRAPH",
+      "clue": "Struktur data non-linear yang terdiri dari simpul (vertex) dan sisi (edge).",
+      "explanation": "Graph dipakai untuk memodelkan jaringan, peta rute, dan relasi antar objek.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 5,
+      "matkul": "Struktur Data",
+      "answer": "TREE",
+      "clue": "Struktur data hierarkis berbentuk pohon yang berawal dari satu simpul akar (root).",
+      "explanation": "Tree adalah graph terhubung tanpa siklus dengan relasi parent dan child.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 6,
+      "matkul": "Struktur Data",
+      "answer": "HEAP",
+      "clue": "Binary tree khusus untuk priority queue dengan elemen terbesar atau terkecil selalu di root.",
+      "explanation": "Max-heap dan min-heap memungkinkan pengambilan elemen ekstrem secara cepat.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 7,
+      "matkul": "Struktur Data",
+      "answer": "NODE",
+      "clue": "Unit dasar penyusun linked list, tree, atau graph yang menyimpan data dan pointer.",
+      "explanation": "Setiap node terhubung ke node lain lewat referensi/pointer.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 8,
+      "matkul": "Struktur Data",
+      "answer": "HASH",
+      "clue": "Teknik pemetaan kunci menjadi indeks tabel agar pencarian data rata-rata berjalan dalam waktu O(1).",
+      "explanation": "Hash table menggunakan fungsi hash untuk mengubah key menjadi alamat bucket.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 9,
+      "matkul": "Basis Data",
+      "answer": "INDEX",
+      "clue": "Struktur bantu pada tabel database untuk mempercepat pencarian baris tanpa memindai seluruh tabel.",
+      "explanation": "Umumnya diimplementasikan dengan B-Tree untuk mempercepat klausa WHERE dan JOIN.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 10,
+      "matkul": "Basis Data",
+      "answer": "QUERY",
+      "clue": "Perintah atau permintaan yang dikirim ke DBMS untuk mengambil atau memanipulasi data.",
+      "explanation": "Contoh paling umum adalah perintah SELECT, INSERT, UPDATE, dan DELETE di SQL.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 11,
+      "matkul": "Basis Data",
+      "answer": "SCHEMA",
+      "clue": "Rancangan atau blueprint struktur tabel, kolom, tipe data, dan relasi dalam basis data.",
+      "explanation": "Schema mendefinisikan bagaimana data diorganisasi secara logis di dalam DBMS.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 12,
+      "matkul": "Basis Data",
+      "answer": "TUPLE",
+      "clue": "Istilah formal dalam model relasional untuk menyebut satu baris (record) pada tabel.",
+      "explanation": "Dalam teori basis data relasional, tabel disebut relation dan baris disebut tuple.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 13,
+      "matkul": "Basis Data",
+      "answer": "JOIN",
+      "clue": "Operasi SQL untuk menggabungkan baris dari dua tabel atau lebih berdasarkan kolom relasi.",
+      "explanation": "Jenis utamanya meliputi INNER JOIN, LEFT JOIN, RIGHT JOIN, dan FULL OUTER JOIN.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 14,
+      "matkul": "Basis Data",
+      "answer": "ACID",
+      "clue": "Akronim empat properti transaksi database: Atomicity, Consistency, Isolation, Durability.",
+      "explanation": "Properti ACID menjamin keandalan transaksi database meskipun terjadi kegagalan sistem.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 15,
+      "matkul": "Basis Data",
+      "answer": "ENTITY",
+      "clue": "Objek nyata atau abstrak dalam ERD yang datanya direpresentasikan sebagai tabel.",
+      "explanation": "Contoh entity pada sistem kampus: Mahasiswa, Dosen, dan MataKuliah.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 16,
+      "matkul": "Jaringan Komputer",
+      "answer": "ROUTER",
+      "clue": "Perangkat jaringan Layer 3 yang meneruskan paket data antar jaringan berbeda berdasarkan alamat IP.",
+      "explanation": "Router membaca tabel routing untuk menentukan jalur terbaik bagi setiap paket IP.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 17,
+      "matkul": "Jaringan Komputer",
+      "answer": "PACKET",
+      "clue": "Unit potongan data yang dikirimkan melewati jaringan komputer dari pengirim ke penerima.",
+      "explanation": "Setiap packet berisi header (alamat sumber/tujuan) dan payload data.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 18,
+      "matkul": "Jaringan Komputer",
+      "answer": "SUBNET",
+      "clue": "Pembagian logis dari satu jaringan IP besar menjadi beberapa jaringan yang lebih kecil.",
+      "explanation": "Subnetting membantu efisiensi alokasi alamat IP dan isolasi lalu lintas broadcast.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 19,
+      "matkul": "Jaringan Komputer",
+      "answer": "SOCKET",
+      "clue": "Titik akhir komunikasi jaringan yang merupakan kombinasi alamat IP dan nomor port.",
+      "explanation": "Aplikasi menggunakan socket (TCP/UDP) untuk mengirim dan menerima data lewat jaringan.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 20,
+      "matkul": "Jaringan Komputer",
+      "answer": "PROXY",
+      "clue": "Server perantara yang meneruskan permintaan klien ke server tujuan untuk caching atau keamanan.",
+      "explanation": "Proxy dapat menyembunyikan IP klien, memfilter akses, dan mempercepat respons.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 21,
+      "matkul": "Jaringan Komputer",
+      "answer": "SWITCH",
+      "clue": "Perangkat jaringan Layer 2 yang meneruskan frame ke port tujuan berdasarkan alamat MAC.",
+      "explanation": "Switch mempelajari alamat MAC tiap perangkat di jaringan lokal (LAN).",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 22,
+      "matkul": "Jaringan Komputer",
+      "answer": "HTTP",
+      "clue": "Protokol lapisan aplikasi yang menjadi fondasi pertukaran data di World Wide Web.",
+      "explanation": "Hypertext Transfer Protocol bekerja dengan model request-response antara browser dan server.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 23,
+      "matkul": "Sistem Operasi",
+      "answer": "KERNEL",
+      "clue": "Inti dari sistem operasi yang mengelola CPU, memori, dan komunikasi dengan perangkat keras.",
+      "explanation": "Kernel berjalan di mode privileged agar bisa mengontrol resource komputer secara aman.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 24,
+      "matkul": "Sistem Operasi",
+      "answer": "THREAD",
+      "clue": "Unit eksekusi terkecil dalam proses yang berbagi ruang memori dengan proses induknya.",
+      "explanation": "Multithreading membuat satu aplikasi dapat menjalankan beberapa tugas secara konkuren.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 25,
+      "matkul": "Sistem Operasi",
+      "answer": "MUTEX",
+      "clue": "Mekanisme penguncian (mutual exclusion) agar hanya satu thread mengakses resource bersama sekaligus.",
+      "explanation": "Mutex mencegah race condition saat banyak thread mengubah data yang sama.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 26,
+      "matkul": "Sistem Operasi",
+      "answer": "CACHE",
+      "clue": "Memori super cepat berukuran kecil yang menyimpan salinan data yang sering diakses CPU.",
+      "explanation": "CPU cache (L1, L2, L3) mengurangi waktu tunggu akses ke RAM utama.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 27,
+      "matkul": "Sistem Operasi",
+      "answer": "PAGING",
+      "clue": "Skema manajemen memori yang membagi memori fisik dan virtual ke dalam blok berukuran tetap.",
+      "explanation": "Paging menghilangkan fragmentasi eksternal dengan memetakan page ke frame memori.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 28,
+      "matkul": "Sistem Operasi",
+      "answer": "SHELL",
+      "clue": "Antarmuka baris perintah (CLI) yang menerjemahkan perintah pengguna ke sistem operasi.",
+      "explanation": "Contoh shell populer antara lain Bash, Zsh, dan PowerShell.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 29,
+      "matkul": "Sistem Operasi",
+      "answer": "DEADLOCK",
+      "clue": "Kondisi saat dua atau lebih proses saling menunggu resource milik proses lain sehingga semuanya macet.",
+      "explanation": "Deadlock terjadi jika empat syarat Coffman terpenuhi secara bersamaan.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 30,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "LIMIT",
+      "clue": "Konsep kalkulus tentang nilai yang didekati fungsi saat variabelnya mendekati suatu titik.",
+      "explanation": "Limit adalah fondasi formal untuk definisi kekontinuan, turunan, dan integral.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 31,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "MATRIKS",
+      "clue": "Susunan bilangan berbentuk persegi panjang yang diatur dalam baris dan kolom.",
+      "explanation": "Matriks dipakai luas dalam sistem persamaan linear, grafika komputer, dan machine learning.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 32,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "VEKTOR",
+      "clue": "Besaran matematika yang memiliki besar (magnitudo) sekaligus arah.",
+      "explanation": "Vektor sering direpresentasikan sebagai daftar angka dalam ruang berdimensi n.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 33,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "FUNGSI",
+      "clue": "Relasi matematika yang memetakan setiap anggota domain tepat ke satu anggota kodomain.",
+      "explanation": "Ditulis f(x), di mana setiap input x menghasilkan tepat satu output.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 34,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "DERET",
+      "clue": "Penjumlahan berurutan dari suku-suku suatu barisan bilangan.",
+      "explanation": "Contohnya deret aritmetika, deret geometri, dan deret Taylor.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 35,
+      "matkul": "Kalkulus & Aljabar",
+      "answer": "INTEGRAL",
+      "clue": "Kebalikan dari turunan yang digunakan untuk menghitung luas daerah di bawah kurva.",
+      "explanation": "Integral tentu menghitung akumulasi bersih pada suatu selang [a, b].",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 36,
+      "matkul": "Keamanan Siber",
+      "answer": "CIPHER",
+      "clue": "Algoritma kriptografi yang digunakan untuk mengenkripsi plaintext menjadi teks tersandi.",
+      "explanation": "Contoh cipher klasik adalah Caesar cipher, sedangkan modern misalnya AES.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 37,
+      "matkul": "Keamanan Siber",
+      "answer": "TOKEN",
+      "clue": "Bukti autentikasi digital (misalnya JWT) yang dipakai untuk memverifikasi identitas pengguna.",
+      "explanation": "Token dikirim pada setiap request terautentikasi tanpa perlu mengirim password ulang.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 38,
+      "matkul": "Keamanan Siber",
+      "answer": "FIREWALL",
+      "clue": "Sistem keamanan jaringan yang memantau dan menyaring lalu lintas masuk dan keluar sesuai aturan.",
+      "explanation": "Firewall menjadi garis pertahanan pertama antara jaringan internal dan internet.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 39,
+      "matkul": "Keamanan Siber",
+      "answer": "PHISHING",
+      "clue": "Serangan rekayasa sosial yang menyamar sebagai pihak tepercaya untuk mencuri kredensial korban.",
+      "explanation": "Umumnya dilakukan lewat email, pesan palsu, atau situs tiruan.",
+      "guild_id": null,
+      "added_by": null
+    },
+    {
+      "id": 40,
+      "matkul": "Keamanan Siber",
+      "answer": "MALWARE",
+      "clue": "Perangkat lunak berbahaya seperti virus, trojan, atau ransomware yang dirancang merusak sistem.",
+      "explanation": "Singkatan dari malicious software yang dapat mencuri data atau melumpuhkan perangkat.",
+      "guild_id": null,
+      "added_by": null
+    }
+  ]
+}
