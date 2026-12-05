@@ -1,4 +1,5 @@
 from collections import Counter
+import random
 from typing import Optional
 
 MAX_ATTEMPTS = 6
@@ -18,6 +19,10 @@ _TILE_PRIORITY = {
 
 DRAW_POINTS = 25
 FORFEIT_WIN_POINTS = 75
+HINT_MIN_GUESSES = 3
+HINT_PENALTY = 25
+SERIES_BONUS_BO3 = 50
+SERIES_BONUS_BO5 = 100
 
 
 def normalize_word(word: str) -> str:
@@ -87,6 +92,33 @@ def format_private_row(index: int, guess: str, tiles: list[str]) -> str:
     return f"`{index}.` {format_emoji_row(tiles)}  `{spaced_letters}`"
 
 
+def pick_hint_position(
+    target: str,
+    guesses: list[tuple[str, list[str]]],
+    already_revealed: Optional[dict[int, str]] = None,
+) -> Optional[tuple[int, str]]:
+    """Pick an unrevealed letter index not yet discovered as GREEN."""
+    target_norm = normalize_word(target)
+    known_indices: set[int] = set(already_revealed.keys()) if already_revealed else set()
+
+    for _, tiles in guesses:
+        for idx, tile in enumerate(tiles):
+            if tile == GREEN:
+                known_indices.add(idx)
+
+    candidates = [idx for idx in range(len(target_norm)) if idx not in known_indices]
+    if not candidates:
+        return None
+
+    chosen = random.choice(candidates)
+    return chosen, target_norm[chosen]
+
+
+def format_hint_pattern(word_length: int, revealed_positions: dict[int, str]) -> str:
+    """Render a masked word showing only revealed hint letters."""
+    return " ".join(revealed_positions.get(idx, "_") for idx in range(word_length))
+
+
 def build_keyboard_summary(guesses: list[tuple[str, list[str]]]) -> str:
     """Summarize best known letter states across guesses."""
     if not guesses:
@@ -119,18 +151,25 @@ def calculate_win_points(
     solve_seconds: float,
     time_limit: int = DEFAULT_TIME_LIMIT_SECONDS,
     max_attempts: int = MAX_ATTEMPTS,
+    hints_used: int = 0,
+    series_bonus: int = 0,
 ) -> dict[str, int]:
-    """Calculate victory points rewarding accuracy and solve speed."""
+    """Calculate victory points rewarding accuracy and solve speed, minus hint penalty."""
     base = 100
     attempt_bonus = max(0, (max_attempts - attempts) * 15)
     safe_limit = max(1, time_limit)
     speed_ratio = max(0.0, min(1.0, 1.0 - (solve_seconds / safe_limit)))
     speed_bonus = round(50 * speed_ratio)
-    total = base + attempt_bonus + speed_bonus
+    hint_penalty = max(0, hints_used) * HINT_PENALTY
+    round_total = max(50, base + attempt_bonus + speed_bonus - hint_penalty)
+    clean_series_bonus = max(0, series_bonus)
+    total = round_total + clean_series_bonus
 
     return {
         "base": base,
         "attempt_bonus": attempt_bonus,
         "speed_bonus": speed_bonus,
+        "hint_penalty": hint_penalty,
+        "series_bonus": clean_series_bonus,
         "total": total,
     }

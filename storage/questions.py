@@ -95,10 +95,18 @@ class QuestionBank:
         self,
         guild_id: Optional[int] = None,
         matkul: Optional[str] = None,
+        exclude_ids: Optional[set[int]] = None,
+        allow_fallback: bool = True,
     ) -> Optional[dict[str, Any]]:
         pool = self.get_questions(guild_id=guild_id, matkul=matkul)
         if not pool:
             return None
+        if exclude_ids:
+            fresh = [q for q in pool if int(q["id"]) not in exclude_ids]
+            if fresh:
+                return random.choice(fresh)
+            if not allow_fallback:
+                return None
         return random.choice(pool)
 
     def get_by_id(
