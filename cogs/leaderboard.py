@@ -4,6 +4,8 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from cogs.daily import get_today_date_str
+
 MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
 
 
@@ -195,6 +197,20 @@ class LeaderboardCog(commands.Cog):
                 value=f"**{stats['top_matkul']}**",
                 inline=False,
             )
+
+        if not matkul:
+            today_str = get_today_date_str(self.bot.tz_offset_hours)
+            streak = self.bot.db.get_daily_streak(interaction.guild.id, target.id, today_str)
+            if streak["total_played"] > 0:
+                embed.add_field(
+                    name="📅 Streak Wordle Harian",
+                    value=(
+                        f"🔥 Aktif: **{streak['current_streak']} hari** • "
+                        f"🏅 Terbaik: **{streak['best_streak']} hari** "
+                        f"(`{streak['total_solved']}/{streak['total_played']}` selesai)"
+                    ),
+                    inline=False,
+                )
 
         await interaction.response.send_message(embed=embed)
 

@@ -19,18 +19,20 @@ BASE_DIR = Path(__file__).resolve().parent
 INITIAL_EXTENSIONS = [
     "cogs.general",
     "cogs.duel",
+    "cogs.daily",
     "cogs.questions",
     "cogs.leaderboard",
 ]
 
 
 class WordleMatkulBot(commands.Bot):
-    """Discord bot for 1v1 course-themed Wordle speed duels and leaderboards."""
+    """Discord bot for 1v1 course-themed Wordle speed duels, dailies, and leaderboards."""
 
     def __init__(
         self,
         guild_id: Optional[int] = None,
         admin_only_add_questions: bool = False,
+        tz_offset_hours: int = 7,
     ) -> None:
         intents = discord.Intents.default()
         super().__init__(
@@ -38,11 +40,12 @@ class WordleMatkulBot(commands.Bot):
             intents=intents,
             activity=discord.Activity(
                 type=discord.ActivityType.playing,
-                name="/duel • Wordle Matkul 1v1",
+                name="/duel • /harian • Wordle Matkul",
             ),
         )
         self.guild_id = guild_id
         self.admin_only_add_questions = admin_only_add_questions
+        self.tz_offset_hours = tz_offset_hours
         self.question_bank = QuestionBank(BASE_DIR / "data" / "questions.json")
         self.db = LeaderboardDB(BASE_DIR / "data" / "leaderboard.db")
 
@@ -89,6 +92,23 @@ def parse_guild_id(raw_value: Optional[str]) -> Optional[int]:
         return None
 
 
+def parse_int_env(name: str, default: int, min_val: int = -12, max_val: int = 14) -> int:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        val = int(raw.strip())
+        if min_val <= val <= max_val:
+            return val
+    except ValueError:
+        pass
+    print(
+        f"Warning: Ignoring invalid {name}={raw!r} (expected integer {min_val}..{max_val}).",
+        file=sys.stderr,
+    )
+    return default
+
+
 def parse_bool_env(name: str, default: bool = False) -> bool:
     raw = os.getenv(name)
     if raw is None:
@@ -110,9 +130,11 @@ def main() -> None:
 
     guild_id = parse_guild_id(os.getenv("GUILD_ID"))
     admin_only_add = parse_bool_env("ADMIN_ONLY_ADD_QUESTIONS", default=False)
+    tz_offset_hours = parse_int_env("BOT_TIMEZONE_OFFSET", default=7)
     bot = WordleMatkulBot(
         guild_id=guild_id,
         admin_only_add_questions=admin_only_add,
+        tz_offset_hours=tz_offset_hours,
     )
 
     @bot.tree.error
