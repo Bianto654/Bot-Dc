@@ -13,7 +13,7 @@ class General(commands.Cog):
 
     @app_commands.command(
         name="bantuan",
-        description="Lihat cara main Wordle Matkul 1v1 dan daftar semua perintah bot.",
+        description="Lihat cara main Wordle Matkul 1v1, Daily Wordle, dan semua perintah bot.",
     )
     async def bantuan(self, interaction: discord.Interaction) -> None:
         embed = discord.Embed(
@@ -21,15 +21,25 @@ class General(commands.Cog):
             description=(
                 "Adu cepat menebak istilah mata kuliah 1v1 ala **Wordle**!\n"
                 "Clue soal muncul di channel, kedua pemain menebak lewat tombol **Tebak Kata** "
-                "secara rahasia — siapa yang paling cepat menjawab benar langsung menang!"
+                "secara rahasia — siapa yang paling cepat menjawab benar langsung menang!\n"
+                "Selesai duel? Langsung klik **🔁 Main Lagi** untuk rematch instan!"
             ),
             color=discord.Color.blurple(),
         )
         embed.add_field(
-            name="⚔️ Main & Latihan",
+            name="⚔️ Duel 1v1, Lobby, & Latihan",
             value=(
-                "`/duel lawan [matkul] [waktu]` — Tantang teman duel 1v1 adu cepat\n"
+                "`/duel lawan [matkul] [ronde] [waktu]` — Duel 1v1 (1 Ronde, Best of 3, atau Best of 5)\n"
+                "`/cari-lawan [matkul] [ronde] [waktu]` — Buka lobby terbuka agar siapa saja bisa klik **Gabung**\n"
                 "`/latihan [matkul]` — Latihan solo tanpa memengaruhi leaderboard"
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="📅 Wordle Matkul Harian",
+            value=(
+                "`/harian` — 1 soal bersama per server setiap hari + share grid `🟩🟨⬛` bebas spoiler & streak\n"
+                "`/harian-klasemen` — Lihat hasil harian hari ini & top streak server"
             ),
             inline=False,
         )
@@ -37,7 +47,7 @@ class General(commands.Cog):
             name="🏆 Leaderboard & Statistik",
             value=(
                 "`/leaderboard [matkul] [jumlah]` — Klasemen poin, W/L, & waktu tercepat\n"
-                "`/statistik [user] [matkul]` — Profil & rekor pribadi"
+                "`/statistik [user] [matkul]` — Profil pribadi, rekor duel, & streak harian"
             ),
             inline=False,
         )
@@ -52,13 +62,12 @@ class General(commands.Cog):
             inline=False,
         )
         embed.add_field(
-            name="🟩 Arti Warna Wordle & Poin",
+            name="🟩 Arti Warna, Hint, & Sistem Poin",
             value=(
-                "🟩 Huruf benar & posisi tepat\n"
-                "🟨 Huruf ada di jawaban, tapi posisi salah\n"
-                "⬛ Huruf tidak ada di jawaban\n\n"
-                "**Skor Menang:** `100` + bonus sisa percobaan (`sisa × 15`) + bonus kecepatan (hingga `+50`).\n"
-                "**Seri:** `+25` poin (jika sudah menebak) • **Kalah:** `0` poin."
+                "🟩 Huruf benar & posisi tepat • 🟨 Huruf ada, posisi salah • ⬛ Tidak ada\n"
+                "💡 **Hint:** Terbuka setelah **3 tebakan** (buka 1 huruf belum tertebak, penalti `-25 poin` di duel).\n"
+                "**Skor Menang Ronde:** `100` + bonus sisa percobaan (`sisa × 15`) + bonus kecepatan (hingga `+50`).\n"
+                "**Bonus Juara Seri:** `+50` (Best of 3) • `+100` (Best of 5) • **Seri:** `+25` poin."
             ),
             inline=False,
         )
